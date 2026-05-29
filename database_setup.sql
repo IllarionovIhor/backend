@@ -49,19 +49,19 @@ CREATE TABLE items (
 CREATE TABLE users_items (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     users_id INT UNSIGNED NOT NULL,
-    pets_id INT UNSIGNED NOT NULL,
+    clothing_id INT UNSIGNED NOT NULL,
     image VARCHAR(255) NOT NULL,
     name VARCHAR(150) NOT NULL,
     description TEXT NULL,
     gender ENUM('female', 'male', 'unisex') NOT NULL DEFAULT 'unisex',
     category_id INT UNSIGNED NULL,
-    CONSTRAINT uq_users_items UNIQUE (users_id, pets_id),
+    CONSTRAINT uq_users_items UNIQUE (users_id, clothing_id),
     CONSTRAINT fk_users_items_user
         FOREIGN KEY (users_id) REFERENCES users(id)
         ON DELETE RESTRICT
         ON UPDATE RESTRICT,
     CONSTRAINT fk_users_items_item
-        FOREIGN KEY (pets_id) REFERENCES items(id)
+        FOREIGN KEY (clothing_id) REFERENCES items(id)
         ON DELETE RESTRICT
         ON UPDATE RESTRICT,
     CONSTRAINT fk_users_items_categories
